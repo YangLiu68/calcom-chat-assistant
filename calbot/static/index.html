@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Cal · scheduling assistant</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css?v=__V__" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">C</span>
+        <span class="brand-name">Cal</span>
+        <span class="brand-tag">scheduling assistant</span>
+      </div>
+      <div class="top-right">
+        <span class="tz-pill" id="tzPill" title="Times are shown in this time zone"></span>
+        <button class="btn ghost" id="newChat" type="button" title="Start a new conversation">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
+          <span>New chat</span>
+        </button>
+        <button class="btn ghost icon-only" id="toggleAgenda" type="button" aria-label="Show or hide your week">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2" /><path d="M3 8.5h14M7 3v3M13 3v3" /></svg>
+        </button>
+        <div class="avatar" id="avatar" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="chat" aria-label="Conversation">
+        <div class="scroll" id="scroll">
+          <div class="thread" id="thread" aria-live="polite">
+            <div class="welcome" id="welcome">
+              <h1 id="greeting">Hi there</h1>
+              <p class="welcome-sub">Tell me what you need and I'll handle it on your cal.com calendar.</p>
+              <div class="suggestions" id="suggestions"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <form class="composer" id="composer" autocomplete="off">
+            <textarea id="input" rows="1" placeholder="Book, move, cancel — or ask what's coming up…" aria-label="Message"></textarea>
+            <button class="send" id="send" type="submit" aria-label="Send">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5" /></svg>
+            </button>
+          </form>
+          <p class="hint" id="hint">Nothing is booked, moved or cancelled without your OK.</p>
+        </div>
+      </section>
+
+      <aside class="agenda" id="agenda" aria-label="Your next 7 days">
+        <div class="agenda-head">
+          <div>
+            <h2>Next 7 days</h2>
+            <p class="agenda-meta" id="agendaMeta">Loading…</p>
+          </div>
+          <button class="btn ghost icon-only" id="refreshAgenda" type="button" aria-label="Refresh">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.76-4.24M16 4v3.5h-3.5" /></svg>
+          </button>
+        </div>
+        <div class="agenda-body" id="agendaBody"></div>
+      </aside>
+    </main>
+
+    <div class="setup" id="setup" hidden>
+      <div class="setup-card">
+        <div class="logo big" aria-hidden="true">C</div>
+        <h1>Almost there</h1>
+        <p id="setupError"></p>
+        <ol>
+          <li>In cal.com, open <b>Settings → Developer → API Keys</b> and create a key.</li>
+          <li>Copy <code>.env.example</code> to <code>.env</code> and set <code>CAL_API_KEY=…</code></li>
+          <li>Make sure Claude credentials are set (<code>ant auth login</code> or <code>ANTHROPIC_API_KEY</code>).</li>
+          <li>Restart the app.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js?v=__V__"></script>
+</body>
+</html>
