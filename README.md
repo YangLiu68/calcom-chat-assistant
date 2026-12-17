@@ -3,10 +3,10 @@
 A conversational scheduling assistant for a busy founder who lives in their inbox and runs their day out of
 cal.com. No forms, no menus — just type:
 
-> *book a 30-min intro with a candidate Thursday afternoon*
-> *what's on my calendar tomorrow?*
-> *move my 3pm to later today*
-> *cancel the call with Sarah, I'm flying*
+- *"book a 30-min intro with a candidate Thursday afternoon"*
+- *"what's on my calendar tomorrow?"*
+- *"move my 3pm to later today"*
+- *"cancel the call with Sarah, I'm flying"*
 
 …and it's handled, in a web chat UI (streaming, mobile-friendly, dark mode) or in the terminal.
 
@@ -36,7 +36,7 @@ bookings were cancelled afterwards.</sub>
 
 ## What it can do
 
-| | |
+| Action | How it works |
 |---|---|
 | **Book** | Works out the event type from the length/purpose you mention, finds the earliest open slot in the window you gave ("Thursday afternoon"), and asks only for what it can't infer — usually the attendee's name and email. Optional guests and notes. |
 | **See** | "What's on tomorrow / this week / next Monday?", "when am I free Friday?", "what did I have last week?", "anything unconfirmed?" — shown as cards with join links. |
